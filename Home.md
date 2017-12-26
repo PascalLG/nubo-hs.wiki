@@ -1,3 +1,4 @@
 Welcome to the Nubo wiki!
 
-* [[Compiling Nubo|Compiling-Nubo]]
+## How to:
+* [[Compile Nubo|Compiling-Nubo]]
