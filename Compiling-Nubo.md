@@ -15,7 +15,7 @@ The versioning follows the scheme: *major.minor.revision.build*. The script reje
 
 ## Server
 
-In the ``./Prod`` directory, the ``pack-server.sh`` script generates an installer for the server application. This script zips the content of the ``./Server``folder excluding the local test database, encodes the resulting archive in base64, and embeds that data into the necessary PHP code to produce a self-extracting ``nubo.php`` file.
+In the ``./Prod`` directory, the ``pack-server.sh`` script generates an installer for the server application. This zips the content of the ``./Server``folder excluding the local test database, encodes the resulting archive in base64, and embeds that data into the necessary PHP code to produce a self-extracting ``nubo.php`` file.
 
 This ``bash`` script requires ``zip``, ``base64`` and ``fold``. All these commands are installed by default on macOS, but you may have to install extra packages on other UNIX flavours.
 
