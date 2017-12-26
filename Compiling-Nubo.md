@@ -49,7 +49,7 @@ Once nubo is build, you can generate packages. All the required scripts are foun
 
 ## Cross-compilation
 
-Unfortunately, Haskell does not support cross-compilation. The simplest way of building the client application for all platforms on a single macOS machine is to use [VMs])(https://www.virtualbox.org/) to host minimal installations of Windows 10 and Ubuntu, and then to share the folder containing the source code between all VMs.
+Unfortunately, Haskell does not support cross-compilation. The simplest way of building the client application for all platforms on a single macOS machine is to use [VMs](https://www.virtualbox.org/) to host minimal installations of Windows 10 and Ubuntu, and then to share the folder containing the source code between all VMs.
 
 By construction, Haskell stores build products and intermediate files in different folders for each platform. You can safely run Stack for macOS, Stack for Linux and Stack for Windows in the same folder.
 
