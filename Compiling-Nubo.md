@@ -30,7 +30,9 @@ Once you have a running Haskell compiler, to build nubo on macOS or Linux:
 * Run ``stack build``
 * If you wish to run unit tests, run ``stack test``
 
-Compilation on Windows requires a little bit more work. Besides the Stack toolchain, you must [download the source code and precompiled DLLs](http://sqlite.org/download.html) of SQLite 3. Copy all these files into a folder, for example ``c:\sqlite``. Also copy the DLLs to ``c:\Windows\System32`` – this will prove useful later. Then:
+Depending on your Linux distribution, Stack may abort with an error message complaining about missing SQLite3. Just install the missing libraries by running: ``sudo apt-get install sqlite3 libsqlite3-dev`` and try again.
+
+Compilation on Windows requires a little bit more work. Besides the Stack toolchain, you must [download the source code and precompiled DLLs](http://sqlite.org/download.html) of SQLite3. Copy all these files into a folder, for example ``c:\sqlite``. Also copy the DLLs to ``c:\Windows\System32`` – this will prove useful later. Then:
 
 * Open a terminal
 * Change directory to ``.\Client``
