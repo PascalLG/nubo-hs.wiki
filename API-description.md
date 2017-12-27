@@ -1,6 +1,6 @@
 # API description
 
-The server provides a REST API over HTTP via the endpoint [./Server/sync.php](https://github.com/PascalLG/Nubo/blob/master/Server/sync.php). Both queries and responses use [MsgPack](https://msgpack.org/). This format was chosen because by nature, nubo clients and servers exchange a lot of binary data, and neither JSON nor XML are good at embedding binary data: you have to encode them in base64 first, increasing network trafic and transfer time by more than 30%. Apart from being binary encoded, MsgPack provides the exact same features as JSON, so for the sake of legibility examples are presented hereafter in JSON.
+The server provides a REST API over HTTP via the endpoint [sync.php](https://github.com/PascalLG/Nubo/blob/master/Server/sync.php). Both queries and responses use [MsgPack](https://msgpack.org/). This format was chosen because by nature, nubo clients and servers exchange a lot of binary data, and neither JSON nor XML are good at embedding binary data: you have to encode them in base64 first, increasing network trafic and transfer time by more than 30%. Apart from being binary encoded, MsgPack provides the exact same features as JSON, so for the sake of legibility examples are presented hereafter in JSON.
 
 A query is a dictionary containing at least two mandatory fields:
 
@@ -18,7 +18,7 @@ The server response is also a dictionary. Its exact content depends on the comma
 
 Moreover, if an error occurs, the response always contains the following fields:
 
-* An ``error`` field containing a numeric error code. See [./Server/php/exception.php](https://github.com/PascalLG/Nubo/blob/master/Server/php/exception.php) for a comprehensive list of available codes.
+* An ``error`` field containing a numeric error code. See [exception.php](https://github.com/PascalLG/Nubo/blob/master/Server/php/exception.php) for a comprehensive list of available codes.
 * A ``message`` field containing a textual description of the error. This is for debugging purposes only. This text is never displayed to the user.
 
 ## Authentication
@@ -43,7 +43,7 @@ Then, for all subsequent calls to the API:
 
 The client never stores the user password. The server only stores hashed passwords, using the recommended ``password_hash()`` and ``password_verify()`` PHP functions. Moreover, to avoid authentication tokens are disclosed if the server database is compromised, the server only stores a SHA-256 hash of the validator part of each token.
 
-This logic is implemented server-side by the ``refresh_token()`` function in [./Server/php/api.php](https://github.com/PascalLG/Nubo/blob/master/Server/php/api.php).
+This logic is implemented server-side by the ``refresh_token()`` function in [api.php](https://github.com/PascalLG/Nubo/blob/master/Server/php/api.php).
 
 ## Commands
 
