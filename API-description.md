@@ -80,7 +80,7 @@ Sample query:
       "password": "123456",
       "computer": "95A7EF37-B46C-40B7-ACB5-EDD81B8B2DD7",
       "hostname": "pascal-macbook",
-      "salt": True
+      "salt": true
   }
 }
 ```
