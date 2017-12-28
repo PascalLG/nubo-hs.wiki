@@ -1,4 +1,4 @@
 Welcome to the Nubo wiki!
 
-## How to:
-* [[Compile Nubo|Compiling-Nubo]]
+* [[Compiling Nubo|Compiling-Nubo]]
+* [[API description|API description]]
