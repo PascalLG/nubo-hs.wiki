@@ -38,7 +38,7 @@ The lists being all sorted on the same key, the operation can be done in one pas
 
 ## Determining actions
 
-The second step of the algorithm consists in determining which actions should be undertaken so that the local and the remote file lists become equal. To achieve this, we take the list of remote changes and the list of local changes we have just computed at the previous step, and we compare them file by file.
+The second step of the algorithm consists in determining which actions should be undertaken so that the local and the remote file lists become identical. To achieve this, we take the list of remote changes and the list of local changes we have just computed at the previous step, and we compare them file by file.
 
 There are a lot of possible cases. Here are a few examples:
 
@@ -53,9 +53,9 @@ You can also check the related unit tests in [CmdSyncSpec.hs](https://github.com
 
 ## Playing the actions
 
-The last step of the algorithm consists in actually playing the actions determined by the previous operation. Most actions are very simple: download or upload a file, create or delete a directory, update the cache list, and so on. We must pay attention to details, though.
+The last step of the algorithm consists in actually playing the actions determined by the previous operation. Most actions are very simple: download or upload a file, create or delete a directory, update the cache, and so on. We must pay attention to details, though.
 
-All actions must be implemented in such a way that if nubo crashes at whatever moment, it can recover later. For example, when downloading a file, the content is first written to a temporary file, then the actual file is replaced atomically by this temporary file, then the cache is updated. If any of these operations fails, no data is lost: at worst, nothing happens, or a temporary file is orphaned, or the user file is ok but the cache is not updated. The next synchronisation will fix all these inconsistencies without any consequences.
+All actions must be implemented in such a way that if nubo crashes at whatever moment, it can recover later. For example, when downloading a file, the content is first written to a temporary file, then the actual file is replaced atomically by this temporary file, then the cache is updated. If any of these operations fails, no data is lost: at worst, nothing happens, or a temporary file is orphaned, or the user file is ok but the cache is not updated. The next synchronisation will fix these inconsistencies without any consequences.
 
 For the same reason, the cache is updated file by file, after each successful action, instead of being updated in one big transaction at the end of the synchronisation. This avoids leaving the database in an inconsistent state in case the synchronisation never terminates, either because of a crash, a network failure, or simply a kill or an interrupt (Ctrl+C) signal.
 
@@ -69,4 +69,4 @@ This could be improved in a future version.
 
 All actions are implemented in [Actions.hs](https://github.com/PascalLG/Nubo/blob/master/Client/src/CmdSync/Actions.hs). The overall synchronisation mechanism is driven from [CmdSync.hs](https://github.com/PascalLG/Nubo/blob/master/Client/src/CmdSync.hs).
 
-By construction, at the end of a synchronisation, the local, the cache and the server lists are all equal. The system is then ready for the next synchronisation.
+By construction, at the end of a synchronisation, if there were no unresolved conflicts, the cache, the local and the server lists are all identical. The system is then ready for the next synchronisation.
