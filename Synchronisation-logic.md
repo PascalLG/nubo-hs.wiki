@@ -47,7 +47,9 @@ There are a lot of possible cases. Here are a few examples:
 * A file has been deleted both locally and remotely: there is nothing to do except updating the cache.
 * A file has been modified both locally and remotely: unless the user specified a synchronisation priority, they must be reported a conflict.
 
-Refer to the implementation of `computeActions` for a comprehensive list of possible cases. As for the previous step, the operation is carried out in one pass, thanks to the sorting order. You can also check the related unit tests in [CmdSyncSpec.hs](https://github.com/PascalLG/Nubo/blob/master/Client/test/CmdSyncSpec.hs).
+Refer to the implementation of `computeActions` for a comprehensive list of possible cases. As for the previous step, the operation is carried out in one pass, thanks to the sorting order.
+
+You can also check the related unit tests in [CmdSyncSpec.hs](https://github.com/PascalLG/Nubo/blob/master/Client/test/CmdSyncSpec.hs).
 
 ## Playing the actions
 
