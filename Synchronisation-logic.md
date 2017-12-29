@@ -2,7 +2,7 @@
 
 Synchronising the content of two folders is at the heart of the client application. The implementation is found in [Logic.hs](https://github.com/PascalLG/Nubo/blob/master/Client/src/CmdSync/Logic.hs) and it is very straightforward: it is less than 200 lines of code.
 
-To achieve synchonisation, the algorithm takes four elements into account:
+To achieve synchronisation, the algorithm takes four elements into account:
 
 * The local file list, i.e. the actual content of the nubo drive. It is built by recursively browsing directories from the root of the drive (See [FileHelper.hs](https://github.com/PascalLG/Nubo/blob/master/Client/src/FileHelper.hs)).
 * The remote file list, i.e. the actual content of the nubo server. The client retrieves it by sending the API a `directory` command.
