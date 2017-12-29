@@ -32,7 +32,7 @@ When comparing these lists, only four cases may appear:
 * A file is in the actual list but not in the cache: it means it has been created in the meantime.
 * A file is in the cache but not in the actual list: it has been deleted.
 * A file is in both lists but the hashes are different: it has been modified.
-* A file is in both lists and the hashes are equal: it has not beed modified.
+* A file is in both lists and the hashes are equal: it has not been modified.
 
 The lists being all sorted on the same key, the operation can be done in one pass in parallel on both lists. The implementation can be found in the `computeChanges` function.
 
