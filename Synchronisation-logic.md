@@ -9,7 +9,7 @@ To achieve synchronisation, the algorithm takes four elements into account:
 * The cache file list, i.e. the content of the nubo drive at the end of the previous synchronisation. It is stored in the client database.
 * The direction or priority, i.e. whether the user wants to favour local or remote version of files, should conflicts arise.
 
-These three lists have the same format. For each file, they contain its name and the hash (SHA-256) of its content. By convention, in case the name refers to a directory, the hash is an empty string instead. Technically, these lists are represented by the `[(UFilePath, ByteString)]` type. They are sorted on the file name.
+These three lists have the same format. For each file, they contain its name and the hash (SHA-256) of its content. By convention, in case the name refers to a directory, the hash is an empty string. Technically, these lists are represented by the `[(UFilePath, ByteString)]` type. They are sorted on the file name.
 
 ## Canonicalised file names
 
