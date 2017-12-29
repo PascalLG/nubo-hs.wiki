@@ -19,7 +19,7 @@ In the implementation, a canonicalised name is represented by the `UFilePath` ty
 
 * Use slashes as path separators.
 * Do not contain useless path components: `Path/To/File` is ok but `./Path/To/File`, `/Path/To/File` or `Path/./To/File` are not.
-* Are NFC-normalised: all successive characters that can be replaced by a precomposed character are actually replaced.
+* Are [NFC-normalised](http://unicode.org/reports/tr15/): all successive characters that can be replaced by a precomposed character are actually replaced.
 
 Note: when building the local list of files, nubo also populates a map to associate local and canonicalised names. This map proves useful later, during the actual synchronisation, to get back local files from their canonicalised names.
 
