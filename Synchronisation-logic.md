@@ -13,7 +13,7 @@ These three lists have the same format. For each file, they contain its name and
 
 ## Canonicalised file names
 
-Operating systems use different conventions to store path and file names. For example, Windows uses a backslash as path separator while other systems use a slash. Nowadays all systems are Unicode based, but Linux uses precomposed characters to represent accented letters while macOS always decomposes them. So, nubo has to *canonicalise* all file names before they can be safely compared.
+Operating systems use different conventions to store path and file names. For example, Windows uses a backslash as path separator while other systems use a slash. Nowadays all systems are Unicode based, but Linux uses precomposed characters to represent accented letters while macOS always decomposes them. So, nubo has to *canonicalise* all file names before it can safely compares them.
 
 In the implementation, a canonicalised name is represented by the `UFilePath` type (which is simply an alias to `Data.Text`). By convention, these universal paths:
 
