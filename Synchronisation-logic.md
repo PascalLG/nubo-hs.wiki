@@ -18,7 +18,7 @@ Operating systems use different conventions to store path and file names. For ex
 In the implementation, a canonicalised name is represented by the `UFilePath` type (which is simply an alias to `Data.Text`). By convention, these universal paths:
 
 * Use slashes as path separators.
-* Do not contain useless path components: `Path/To/File` is ok but `./Path/To/File`, `/Path/To/File` or `Path/./To/File` are not.
+* Do not contain useless path components: `Path/To/File` is ok but `./Path/To/File`, `/Path//To/File` or `Path/./To/File` are not.
 * Are [NFC-normalised](http://unicode.org/reports/tr15/): all successive characters that can be replaced by a precomposed character are actually replaced.
 
 Note: when building the local list of files, nubo also populates a map to associate local and canonicalised names. This map proves useful later, during the actual synchronisation, to get back local files from their canonicalised names.
