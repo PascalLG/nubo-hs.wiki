@@ -45,13 +45,13 @@ Once nubo is build, you can generate packages. All the required scripts are foun
 * On Linux, run ``sudo ./pack-linux.sh`` to generate ``nubo.deb``
 * On Windows, run ``pack-windows.bat`` from a command prompt to generate ``nubo.msi``
 
-The script to build the Windows package is based on the [WiX Toolset v3.14](http://wixtoolset.org/) so you'll have to download an install this tool first.
+The script to build the Windows package is based on the [WiX Toolset v3.14](http://wixtoolset.org/) so you'll have to download and install this tool first.
 
 ## Cross-compilation
 
-Unfortunately, Haskell does not support cross-compilation. The simplest way of building the client application for all platforms on a single macOS machine is to use [VMs](https://www.virtualbox.org/) to host minimal installations of Windows 10 and Ubuntu, and then to share the folder containing the source code between all these VMs.
+Unfortunately, Haskell does not support cross-compilation. The simplest way of building the client application for all platforms on a single macOS machine is to use [VMs](https://www.virtualbox.org/) to host minimal installations of Windows 10 and Ubuntu. Then you can share the folder containing the source code between these VMs.
 
-By construction, Haskell stores build products and intermediate files in different subfolders for each platform, so you can safely run Stack for macOS, Stack for Linux and Stack for Windows in the same folder.
+By construction, Haskell stores build products and intermediate files in different subfolders for each platform, so you can safely run Stack for macOS, Stack for Linux and Stack for Windows in the same shared folder. 
 
 ## Debugging
 
