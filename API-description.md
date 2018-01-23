@@ -266,3 +266,9 @@ Sample response:
   "auth": "55cde4294b89f30d6a6642d970b40112:1a9fc42fc8fdde205b3dedeadcb48aa8"
 }
 ```
+
+### The `test` command
+
+Simply returns in the `test` field of the response the content of the `params` field it receives in the query.
+
+This is used by the client to implement basic sanity checks. By calling this command with carefully chosen parameters, the client can check the whole communication pipeline works as expected: MsgPack encoding and decoding both client and server side, authentication, call to the web service, and so on.
