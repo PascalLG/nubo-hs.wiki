@@ -1,5 +1,3 @@
-# Uninstall
-
 ## macOs / Linux
 
 To uninstall nubo on UNIX-like systems, simply delete the client application.
